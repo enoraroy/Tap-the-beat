@@ -27,3 +27,17 @@ I wanted to be able to play with my keyboard, and on my own.
 - No scoring system.
 
 The goal of this mode is to perform the rhythmic exercices on your desk and on the floor! 
+
+**Keyboard Mode**
+- Play along using your keyboard.
+- Each limb is assigned a key.
+- Statistics on your timing and a score is given at the end!
+
+### MIDI Import
+
+The main goal is to import existing MIDI exercises (.mid) directly into the application.
+Automatically, the tracks are detected and, when possible, the instruments are assigned to the tracks.
+
+Then, the user have to assign manually tracks to different limbs. The user can also chose to ignore tracks.
+Automatic track detection.
+
