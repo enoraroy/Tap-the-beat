@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Entraînement rythmique à quatre membres</title>
+<meta name="description" content="Entraînement rythmique à quatre membres : exercices de coordination, indépendance, métronome et importation de fichiers MIDI.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <label>Mode <select id="mode"><option value="free">Sans touches</option><option value="keys">Avec touches</option></select></label>
+  <label>Exercice <select id="exercise"></select></label>
+  <button id="import">Importer un rythme</button>
+  <button id="tracks" hidden>Pistes…</button>
+  <input type="file" id="file" accept=".mid,.midi,audio/midi" hidden>
+  <label class="tempo">BPM <input id="bpm" type="range" min="40" max="200" step="1"> <output id="bpmOut"></output></label>
+  <span id="time">0:00 / 0:00</span>
+</header>
+<div id="hud" hidden><span>Score <b id="score">0</b></span><span>Réussite <b id="percent">0 %</b></span><span id="verdict" aria-live="polite"></span></div>
+<main>
+  <div id="stage">
+    <canvas id="lanes" role="img" aria-label="Quatre colonnes de notes qui descendent vers la ligne de frappe"></canvas>
+    <div id="overlay" aria-live="polite"></div>
+    <div id="results" role="region" aria-label="Résultats" hidden></div>
+  </div>
+  <svg id="kit" viewBox="0 0 400 130" role="img" aria-label="Batterie"></svg>
+</main>
+<footer>
+  <div class="transport">
+    <button id="play">▶ Play</button>
+    <button id="pause">Ⅱ Pause</button>
+    <button id="stop">■ Stop</button>
+    <button id="restart">↺ Restart</button>
+  </div>
+  <div class="options">
+    <label><input type="checkbox" id="metro" checked> Métronome</label>
+    <label><input type="checkbox" id="drums" checked> Batterie guide</label>
+    <label id="ownLabel" hidden><input type="checkbox" id="own" checked> Son de mes frappes</label>
+    <label>Volume <input type="range" id="volume" min="0" max="100" value="70"></label>
+    <details id="keyPanel" hidden>
+      <summary>Touches et calibrage</summary>
+      <div class="panel">
+        <div id="keyList"></div>
+        <button id="keyReset">Touches par défaut</button>
+        <label>Décalage <input type="range" id="offset" min="-250" max="250" step="1" value="0"> <output id="offsetOut"></output></label>
+        <button id="calibrate">Calibrer</button>
+      </div>
+    </details>
+    <details>
+      <summary>Correspondance membres / batterie</summary>
+      <div id="mapping" class="panel"></div>
+    </details>
+  </div>
+</footer>
+<dialog id="importDialog" aria-labelledby="importTitle">
+  <h2 id="importTitle">Associer les pistes</h2>
+  <dl id="fileInfo"></dl>
+  <div id="trackList"></div>
+  <p id="importError" role="alert"></p>
+  <button id="cancelImport">Annuler</button>
+  <button id="confirmImport">Charger l'exercice</button>
+</dialog>
+<script src="vendor/tonejs-midi.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
